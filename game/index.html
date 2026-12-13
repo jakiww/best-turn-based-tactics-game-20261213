@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fogbound Light — a turn-based tactics game. Four lighthouse keepers hold the shore against fog pirates across three maps.">
+<meta name="theme-color" content="#16283f">
+<title>Fogbound Light — turn-based tactics</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: linear-gradient(180deg, #16283f 0%, #1d3a52 55%, #12222f 100%);
+    display: flex; align-items: center; justify-content: center;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto;
+    display: block;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  }
+  canvas:focus-visible {
+    outline: 3px solid #ffd98a;
+    outline-offset: 4px;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0" role="application"
+  aria-label="Fogbound Light, a turn-based tactics game. Click a keeper to see blue move tiles and red attack brackets, click a tile to move, click an enemy to attack after reading the damage preview. Arrow keys move a cursor, Enter confirms, E ends the turn.">
+  Fogbound Light needs a browser with canvas support to light the lamp.
+</canvas>
+<noscript>Fogbound Light is a JavaScript game — enable JavaScript to play.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
