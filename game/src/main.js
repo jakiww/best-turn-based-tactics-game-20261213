@@ -295,12 +295,16 @@ function startCampaign() {
 
 function onButton(name) {
   sfx.unlock();
-  if (name === 'start' && s.screen === 'menu') startCampaign();
-  else if (name === 'next' && s.screen === 'won' && !s.campaignDone) {
+  // The menu / next-map / retry / play-again buttons share one rectangle,
+  // so a click reports whichever name input.js finds first. Treat all
+  // four as "the primary button" and let the screen decide what it means.
+  const primary = ['start', 'next', 'retry', 'again'].includes(name);
+  if (primary && s.screen === 'menu') startCampaign();
+  else if (primary && s.screen === 'won' && !s.campaignDone) {
     loadMap(s.mapIndex + 1, s.carry);
     s.screen = 'play';
     banner(s.map.name.toUpperCase());
-  } else if (name === 'retry' && (s.screen === 'lost' || (s.screen === 'won' && s.campaignDone))) {
+  } else if (primary && (s.screen === 'lost' || (s.screen === 'won' && s.campaignDone))) {
     startCampaign();
   } else if (name === 'endTurn') endPlayerTurn();
   else if (name === 'wait' && s.selected && !s.anim && s.phase === 'player') {
@@ -371,6 +375,25 @@ function stageShot(name) {
     select(warden);
     return;
   }
+  if (name === 'finale') {
+    // campaign ending on map 3: the crew that held the light for six
+    // turns, levels carried from maps 1-2, every pirate driven off
+    loadMap(2, {
+      keeper: { level: 3, xp: 30, hp: 14 }, harpooner: { level: 2, xp: 60, hp: 8 },
+      tidecaller: { level: 3, xp: 10, hp: 8 }, warden: { level: 2, xp: 80, hp: 12 },
+    });
+    place('tidecaller', 5, 3, 19);
+    place('warden', 6, 3, 28);
+    place('keeper', 5, 4, 24);
+    place('harpooner', 7, 2, 15);
+    for (const u of s.units) if (u.side === 'enemy') u.alive = false;
+    s.turn = 6;
+    s.screen = 'won';
+    s.campaignDone = true;
+    s.endText = 'Dawn breaks over the Heart of the Mist. The light never went out.';
+    s.log = ['— Turn 6 —', 'Drowned Brute is driven into the fog.', 'Tidecaller mends Breakwater Warden (+7 HP).', 'The fog pulls back from the shore.'];
+    return;
+  }
   // cover + preview share a staged mid-battle on map 1
   loadMap(0, {});
   s.screen = 'play';
@@ -391,7 +414,7 @@ function stageShot(name) {
     s.hoverUnit = raider;
     updateHoverPreview();
   } else {
-    s.floaters = [{ x: 7, y: 5, text: 'COVER!', color: '#cfe6ff', life: 1, big: false, staged: true }];
+    s.floaters = [{ x: 7, y: 5.4, text: 'COVER!', color: '#cfe6ff', life: 1, big: false, staged: true }];
   }
 }
 

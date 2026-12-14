@@ -16,8 +16,9 @@ turns while the mist throws everything it has at you.
 Open `game/index.html` in a desktop browser — no build step, no network.
 Or serve the folder with any static file server.
 
-- **Click a keeper** — blue tiles show where they can move, red corner
-  brackets show what they can hit from where they stand.
+- **Click a keeper** — blue tiles show where they can move; a quiet red
+  field shows where a shot could land, and loud red corner brackets mark
+  the pirates they can hit right now.
 - **Click a blue tile** to move (the white dots preview the path), then
   **click an enemy in range** to attack. Hovering an enemy first shows the
   honest forecast: hit chance, damage, whether it kills, and the counter
@@ -29,9 +30,11 @@ Or serve the folder with any static file server.
 
 ## Reading the board
 
-The side panel carries the legend in every screenshot: **blue wash** is
-where the selected keeper can move, **red corner brackets** are every
-tile they can hit from where they stand, a **green cross** is an ally the
+The side panel carries the legend in every screenshot: the **blue wash**
+is the board's loudest signal — where the selected keeper can move. The
+attack range is a quiet red field, and only a pirate who can actually be
+hit from where the keeper stands earns the loud **red corner brackets**.
+A **green cross** is an ally the
 Tidecaller can mend, and the **gold caret** in the turn-order bar marks
 whose orders you are giving. The forecast panel shows hit chance, damage,
 expected damage after the hit chance, whether the shot kills, and the
@@ -56,9 +59,11 @@ standing in a line is a plan, not an accident.
 - **Breakwater Warden** — slow, armoured, and adjacent allies take 2 less
   damage while he stands beside them.
 
-Against them: fast **Fog Raiders**, distance-keeping **Mist Archers**,
-**Fog Shades** that strike for +4 from the flank, and the **Drowned
-Brute**, whose slam hurts everyone beside its target.
+Against them, each readable at a glance: lean crimson **Fog Raiders** in
+tricorns, magenta-hooded **Mist Archers** who keep their distance,
+pale clawed **Fog Shades** that strike for +4 from the flank, and the
+seaweed-hung **Drowned Brute**, twice a keeper's width, whose slam hurts
+everyone beside its target.
 
 ## Terrain is the plan
 
@@ -84,5 +89,5 @@ code (WebAudio sea-wash and blips; silhouettes drawn per class).
 - `game/src/input.js` — mouse/keyboard into intentions
 - `game/src/audio.js` — synthesized sound
 - `game/src/rng.js` — seeded randomness (same seed, same battle)
-- `game/src/main.js` — state, turn flow, screenshot staging (`?shot=cover|preview|map2|menu&seed=N`)
+- `game/src/main.js` — state, turn flow, screenshot staging (`?shot=cover|preview|map2|finale&seed=N`)
 - `main.ts` + `vendor/makefun-game.ts` — the make.fun hand-in program

@@ -49,38 +49,46 @@ export const CLASSES = {
     range: [1, 1], speed: 3, ability: 'guard', color: '#8a6fd6', dark: '#5b439c',
     blurb: 'A walking breakwater. Adjacent allies take 2 less damage.',
   },
+  // Enemy colours are chosen against the keepers, not just each other:
+  // crimson raider, magenta archer (never the Lantern Keeper's amber),
+  // pale-indigo shade, deep-violet brute.
   raider: {
     name: 'Fog Raider', side: 'enemy', hp: 18, move: 5, atk: 7, def: 1,
-    range: [1, 1], speed: 8, ability: 'none', color: '#c94f4f', dark: '#7e2b2b',
+    range: [1, 1], speed: 8, ability: 'none', color: '#d63a2e', dark: '#6e1a14',
     blurb: 'Fast cutlass work. Comes straight for your weakest keeper.',
   },
   mistarcher: {
     name: 'Mist Archer', side: 'enemy', hp: 14, move: 4, atk: 6, def: 0,
-    range: [2, 3], speed: 6, ability: 'none', color: '#d97b3a', dark: '#93501e',
+    range: [2, 3], speed: 6, ability: 'none', color: '#c94f8e', dark: '#7e2b57',
     blurb: 'Shoots from the fog at 2-3 tiles and keeps its distance.',
   },
   shade: {
     name: 'Fog Shade', side: 'enemy', hp: 15, move: 6, atk: 6, def: 0,
-    range: [1, 1], speed: 10, ability: 'flank', color: '#5a5f8a', dark: '#353a5e',
+    range: [1, 1], speed: 10, ability: 'flank', color: '#7d86c4', dark: '#3a4066',
     blurb: 'Strikes from the flank: +4 damage when a mate stands opposite.',
   },
   brute: {
     name: 'Drowned Brute', side: 'enemy', hp: 34, move: 3, atk: 10, def: 3,
-    range: [1, 1], speed: 2, ability: 'slam', color: '#7a4a8a', dark: '#4d2c59',
+    range: [1, 1], speed: 2, ability: 'slam', color: '#6a3d99', dark: '#3d2059',
     blurb: 'A drowned giant. Its slam also hurts everyone beside the target.',
   },
 };
 
 // Overlay colours, kept here so the board, the panel legend and the README
-// all describe the same three signals: blue wash = can move there, red
-// brackets = can hit there, green cross = can mend there. The attack
-// brackets are deliberately the loudest mark on the board — at contact-sheet
-// size they are what proves a unit's range.
+// all describe the same signals, in volume order: the blue move wash is
+// the loudest mark on the board (where can I go?), the red attack field
+// is a quiet tint with small ticks (where could a shot land?), and only
+// an enemy who can actually be hit right now earns the full loud red
+// corner brackets. Green cross = can mend there. A long-range unit's
+// whole diamond shouting at once drowned the move tiles at thumbnail
+// size; the field-plus-target split keeps both readable.
 export const OVERLAY = {
-  moveFill: 'rgba(80, 170, 255, 0.36)',
-  moveEdge: 'rgba(170, 222, 255, 0.95)',
-  attackEdge: 'rgba(255, 84, 60, 0.95)',
-  attackFill: 'rgba(255, 84, 60, 0.10)',
+  moveFill: 'rgba(64, 164, 255, 0.46)',
+  moveEdge: 'rgba(190, 230, 255, 0.98)',
+  attackEdge: 'rgba(255, 96, 72, 0.40)',
+  attackFill: 'rgba(255, 84, 60, 0.05)',
+  targetEdge: 'rgba(255, 58, 36, 0.98)',
+  targetFill: 'rgba(255, 64, 40, 0.18)',
   healEdge: '#7be495',
   selectedRing: '#ffd98a',
   enemyRing: '#ff7a66',
